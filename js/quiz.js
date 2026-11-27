@@ -28,12 +28,28 @@ export function startQuiz(container, questions, options, onFinish) {
         return a;
     }
 
-    // Ordena por dificuldade crescente (progressão) e depois embaralha dentro do nível
+    // Ordena por dificuldade crescente (progressão)
     const sorted = [...questions].sort((a, b) => a.difficulty - b.difficulty);
     const byDiff = {};
     sorted.forEach(q => { (byDiff[q.difficulty] ||= []).push(q); });
+
+    // Embaralha as questões (mantendo a progressão) E embaralha as alternativas
     const ordered = Object.keys(byDiff).sort()
-        .flatMap(d => shuffle(byDiff[d]));
+        .flatMap(d => shuffle(byDiff[d]))
+        .map(q => {
+            // 1. Descobre qual é o texto da resposta correta
+            const correctText = q.options[q.correct];
+
+            // 2. Cria uma cópia do array de opções e embaralha
+            const shuffledOpts = shuffle([...q.options]);
+
+            // 3. Retorna a questão com as opções embaralhadas e o novo índice correto
+            return {
+                ...q,
+                options: shuffledOpts,
+                correct: shuffledOpts.indexOf(correctText) // Encontra a nova posição (0, 1, 2 ou 3)
+            };
+        });
 
     function renderQuestion() {
         clearInterval(state.interval);
