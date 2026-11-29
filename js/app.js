@@ -4,6 +4,7 @@ import {
     MATRIZES_CONTENT, GEOMETRIA_CONTENT, VETORES_CONTENT,
     initGeometryDemo, initVetoresDemo,
 } from './learn.js';
+import { getRanking, saveScore } from './ranking.js';
 
 const app = document.getElementById('app');
 
@@ -27,6 +28,29 @@ function render() {
 
 // ---------- TELA: MENU ----------
 function renderMenu() {
+    // Função auxiliar para desenhar a tabelinha de ranking
+    const renderRankBox = (title, mode, icon) => {
+        const rank = getRanking(mode);
+        if (rank.length === 0) return `<p style="font-size:0.85rem; color:var(--muted);">Nenhuma pontuação registrada ainda.</p>`;
+
+        return `
+      <table style="width:100%; text-align:left; font-size:0.85rem; border-collapse: collapse;">
+        <tr style="color:var(--muted); border-bottom: 1px solid var(--border);">
+          <th style="padding-bottom: 4px;">Pos</th>
+          <th>Nome</th>
+          <th style="text-align:right;">Pontos</th>
+        </tr>
+        ${rank.map((r, i) => `
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <td style="padding: 6px 0; color: ${i === 0 ? 'var(--yellow)' : 'var(--text)'};">${i + 1}º</td>
+            <td>${r.name}</td>
+            <td style="text-align:right; font-weight:bold; color:var(--blue);">${r.score}</td>
+          </tr>
+        `).join('')}
+      </table>
+    `;
+    };
+
     app.innerHTML = `
     <header class="hero">
       <div class="subtitle">Jogo Educacional</div>
@@ -47,17 +71,30 @@ function renderMenu() {
       </div>
     </div>
 
+    <!-- SEÇÃO DE RANKING -->
+    <h2 style="margin-top: 40px; font-size: 1.2rem;">🏆 Hall da Fama</h2>
+    <div class="grid cols-2 mt-2">
+      <div class="card" style="background: var(--surface);">
+        <div class="card-title" style="font-size: 1rem; color: var(--green);">📖 Top 5 Aprendizado</div>
+        ${renderRankBox('Aprendizado', 'practice')}
+      </div>
+      <div class="card" style="background: var(--surface);">
+        <div class="card-title" style="font-size: 1rem; color: var(--yellow);">🎯 Top 5 Desafio</div>
+        ${renderRankBox('Desafio', 'challenge')}
+      </div>
+    </div>
+
     <div class="btn-row center mt-4">
       <button class="btn ghost small" id="btn-about">Sobre o projeto</button>
     </div>
 
-    <!-- NOVO: Créditos no rodapé -->
     <div class="text-center mt-4" style="font-size: 0.85rem; color: var(--muted); margin-top: 40px;">
       Desenvolvido por <strong>Joice Rodrigues Generich</strong> <br>
       <a href="https://www.linkedin.com/in/joicegenerich/" target="_blank" style="color: var(--blue); text-decoration: none; margin: 0 8px;">LinkedIn</a> | 
       <a href="https://github.com/Tedbukejojo/" target="_blank" style="color: var(--blue); text-decoration: none; margin: 0 8px;">GitHub</a>
     </div>
   `;
+
     document.getElementById('card-learn').onclick = () => { state.screen = 'learn-menu'; render(); };
     document.getElementById('card-challenge').onclick = () => { state.screen = 'challenge-setup'; render(); };
     document.getElementById('btn-about').onclick = () => { state.screen = 'about'; render(); };
@@ -229,12 +266,38 @@ function renderResults(res, opts = {}) {
         <div class="stat"><div class="value">${res.timeouts || 0}</div><div class="label">Sem resposta</div></div>
         <div class="stat"><div class="value">${pct}%</div><div class="label">Aproveitamento</div></div>
       </div>
+      
+      <!-- Área para salvar no ranking -->
+      <div style="background: rgba(79,142,247,0.1); padding: 20px; border-radius: var(--radius-sm); margin-bottom: 24px;" id="save-rank-area">
+        <p style="margin-bottom: 10px; color: var(--blue); font-weight: bold;">Quer entrar para o Hall da Fama?</p>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <input type="text" id="player-name" placeholder="Seu nome" maxlength="15" style="padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text);">
+          <button class="btn" id="btn-save-rank">Salvar</button>
+        </div>
+      </div>
+
       <div class="btn-row center">
         <button class="btn" id="again">🔁 Jogar novamente</button>
         <button class="btn ghost" id="home">← Menu principal</button>
       </div>
     </div>
   `;
+
+    // Lógica do botão salvar
+    document.getElementById('btn-save-rank').onclick = () => {
+        const nameInput = document.getElementById('player-name').value.trim();
+        if (!nameInput) return alert('Por favor, digite seu nome!');
+
+        // Salva no modo correspondente
+        const extra = isChallenge ? `Vidas restantes: ${res.livesLeft}` : `${res.correct}/${total} acertos`;
+        saveScore(opts.mode, nameInput, res.score, extra);
+
+        // Feedback visual
+        document.getElementById('save-rank-area').innerHTML = `
+      <p style="color: var(--green); font-weight: bold;">✅ Pontuação salva com sucesso, ${nameInput}!</p>
+    `;
+    };
+
     document.getElementById('again').onclick = () => {
         state.screen = isChallenge ? 'challenge' : 'learn';
         render();

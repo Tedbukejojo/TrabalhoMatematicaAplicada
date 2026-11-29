@@ -1,50 +1,34 @@
-# Matemática Aplicada — Jogo Educacional
+# 🎓 Matemática Aplicada — Jogo Educacional
 
-Jogo educacional em HTML5 que reúne conteúdos de **Matrizes**, **Geometria Analítica** e **Vetores/Transformações**.
+Um jogo interativo para o navegador desenvolvido para unificar conteúdos de **Matrizes**, **Geometria Analítica** e **Vetores/Transformações**.
 
-**Desenvolvimento inicial:** Joice Rodrigues Generich  
-**Repositório:** https://github.com/Tedbukejojo/TrabalhoMatematicaAplicada
+Este projeto foi construído do zero com foco em arquitetura limpa, alta performance e design responsivo (Mobile-friendly), sem o uso de frameworks pesados.
 
-## 🎯 Objetivo
+🔗 **Jogue online:** [Em breve no itch.io]  
+👩‍💻 **Desenvolvedora:** [Joice Rodrigues Generich](https://www.linkedin.com/in/joicegenerich/)
 
-Ensinar conceitos matemáticos de forma interativa, com teoria, exemplos resolvidos e desafios gamificados (tempo, vidas, pontuação e bônus por rapidez).
+---
 
-## 📚 Conteúdos
+## 🎮 Modos de Jogo
 
-- **Matrizes:** definição, operações, multiplicação, transposta, determinantes (2×2 e 3×3), cofatores, sistemas lineares (Cramer e Gauss).
-- **Geometria Analítica:** plano cartesiano, Δx/Δy e distância entre pontos (com demo interativo em Canvas).
-- **Vetores:** produto vetorial, produto misto, combinação linear, LI/LD e transformações lineares (reflexão e rotação com demo em Canvas).
+* **Modo Aprendizado:** Teoria detalhada, exemplos resolvidos passo a passo e gráficos interativos em tempo real (Canvas) para visualizar transformações lineares e planos cartesianos. Sem pressão de tempo.
+* **Modo Desafio:** Quiz gamificado com tempo limite, sistema de 3 vidas, pontuação progressiva e bônus por respostas rápidas. As alternativas são embaralhadas a cada partida.
 
-## 🛠️ Tecnologias
+## 📚 Conteúdos Abordados
 
-- HTML5 + CSS3 + JavaScript (ES Modules) — sem frameworks.
-- Canvas 2D para as demos interativas.
-- Testes executáveis em Node.js.
+* **Matrizes:** Operações, determinantes (Regra de Sarrus e Cofatores), sistemas lineares (Cramer e Escalonamento).
+* **Geometria Analítica:** Plano cartesiano, variação Δx e Δy, e cálculo da distância entre dois pontos.
+* **Vetores:** Produto vetorial, produto misto, combinação linear, dependência linear (LI/LD) e transformações geométricas (reflexão e rotação).
 
-## 📁 Estrutura
-.
-├── index.html
-├── assets/css/main.css
-├── js/
-│ ├── app.js — navegação e telas
-│ ├── questions.js — banco de questões
-│ ├── quiz.js — motor de quiz (prática e desafio)
-│ └── learn.js — conteúdo teórico + demos Canvas
-└── tests/test_math.mjs — validações automáticas
+## 🛠️ Tecnologias Utilizadas
 
+* **HTML5 & CSS3** (Design responsivo e variáveis CSS para o tema escuro).
+* **JavaScript (Vanilla / ES Modules)** (Lógica de estado, motor de quiz e renderização gráfica).
+* **Canvas API** (Desenho dinâmico dos planos cartesianos e polígonos).
+* **Node.js** (Apenas para execução dos testes unitários).
 
-## ▶️ Como rodar localmente
+## ⚙️ Como executar localmente
 
-Como o projeto usa **ES Modules**, é preciso servir por HTTP (o `file://` não funciona):
-
-```bash
-# 1. Instale o Node.js (https://nodejs.org/)
-
-## 👩‍💻 Desenvolvedora
-**Joice Rodrigues Generich**
-- [LinkedIn](https://www.linkedin.com/in/joicegenerich/)
-- [GitHub](https://github.com/Tedbukejojo/)
-
-## 🔗 Projetos Relacionados
-- [Repositório deste Projeto](https://github.com/Tedbukejojo/TrabalhoMatematicaAplicada)
-- [Projeto Anterior (G10)](https://github.com/No-Country-simulation/G10-BRASIL-TEAM-21)
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/Tedbukejojo/TrabalhoMatematicaAplicada.git
